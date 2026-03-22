@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+install/
+log/
+*.bag
+*.db3
+maps/*.pgm
+maps/*.yaml
+!maps/.gitkeep
+evaluation/results/*.json
+!evaluation/results/.gitkeep
+.vscode/
+.idea/

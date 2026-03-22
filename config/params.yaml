@@ -1,0 +1,105 @@
+hardware:
+  gpu: "RTX 3060"
+  gpu_vram_gb: 12
+  compute_device: "cuda"
+
+simulation:
+  world: "apartment"
+  robot_model: "waffle_pi"
+  use_sim_time: true
+
+lidar:
+  topic_raw: "/scan"
+  topic_filtered: "/scan_filtered"
+  range_min: 0.15
+  range_max: 12.0
+  median_filter_window: 5
+  enable_downsampling: false
+  downsample_factor: 2
+
+rgbd:
+  rgb_topic: "/camera/rgb/image_raw"
+  depth_topic: "/camera/depth/image_raw"
+  camera_info_topic: "/camera/rgb/camera_info"
+  pointcloud_topic: "/camera/depth/points"
+  sync_slop: 0.05
+  depth_range_min: 0.3
+  depth_range_max: 10.0
+
+odometry:
+  source: "gazebo_gt"
+  topic: "/odom"
+
+tf:
+  map_frame: "map"
+  odom_frame: "odom"
+  base_frame: "base_link"
+  lidar_frame: "base_scan"
+  camera_frame: "camera_link"
+
+gmapping:
+  particles: 80
+  minimum_score: 200
+  linear_update: 0.2
+  angular_update: 0.25
+  temporal_update: 3.0
+  map_resolution: 0.05
+  iterations: 5
+
+hector:
+  map_resolution: 0.05
+  map_size: 2048
+  map_update_distance_thresh: 0.2
+  map_update_angle_thresh: 0.06
+  map_multi_res_levels: 3
+
+slam_toolbox:
+  mode: "sync"
+  resolution: 0.05
+  max_laser_range: 12.0
+  minimum_travel_distance: 0.5
+  minimum_travel_heading: 0.5
+  loop_search_maximum_distance: 3.0
+  do_loop_closing: true
+
+map_save:
+  output_dir: "maps/"
+  auto_save: false
+  auto_save_interval: 60.0
+
+segmentation:
+  model: "yolov8n-seg.pt"
+  device: "cuda"
+  confidence_threshold: 0.45
+  half_precision: true
+  process_every_n_frames: 2
+
+label_projection:
+  depth_range_min: 0.3
+  depth_range_max: 8.0
+  downsample_step: 4
+
+semantic_fusion:
+  voxel_size: 0.1
+  map_bounds_min: [-5.0, -5.0, -0.5]
+  map_bounds_max: [15.0, 12.0, 2.5]
+  min_observations: 3
+
+region_classification:
+  method: "rule_based"
+  dbscan_eps: 2.0
+  dbscan_min_samples: 5
+
+topological_map:
+  min_region_cells: 20
+  adjacency_threshold: 3
+
+scene_graph:
+  near_threshold: 1.5
+  on_threshold: 0.3
+  update_interval: 5.0
+  memory_decay_rate: 0.01
+
+evaluation:
+  metrics: [pixel_accuracy, ssim, iou, processing_time]
+  test_worlds: [simple_room, apartment, office]
